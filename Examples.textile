@@ -189,6 +189,7 @@ foreach ($invoices as $invoice)
 ?>
 
 h2. Error handling
+
 In case of an error, an exception will be thrown. All exceptions thrown by this library extend the MoneybirdException. For a list of exceptions, see Exceptions.php.
 
 bc. <?php
