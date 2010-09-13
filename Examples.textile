@@ -29,6 +29,7 @@ $contact->save();
 ?>
 
 h2. Delete a contact 
+
 _Note: this is only possible if the contact has no invoices_
 
 bc. <?php
@@ -64,6 +65,7 @@ echo 'Invoice ID: '.$invoice->id;
 ?>
 
 h2. Create an invoice
+
 _Alternative_
 
 bc. <?php
@@ -88,7 +90,8 @@ echo 'Invoice ID: '.$invoice->id;
 ?>
 
 h2. Edit an invoice
-_Note: only possible if the invoice has not been send_
+
+_Note: only possible if the invoice has not been sent_
 
 bc. <?php
 $mbapi = new MoneybirdApi('client', 'user', 'pass');
@@ -109,7 +112,8 @@ $invoice->save();
 ?>
 
 h2. Delete an invoice
-_Note: only possible if the invoice has not been send_
+
+_Note: only possible if the invoice has not been sent_
 
 bc. <?php
 $mbapi = new MoneybirdApi('client', 'user', 'pass');
