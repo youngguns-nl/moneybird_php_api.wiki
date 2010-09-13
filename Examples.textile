@@ -188,6 +188,42 @@ foreach ($invoices as $invoice)
 }
 ?>
 
+h2. Create a recurring template
+
+bc. <?php
+$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$recurringTemplate = new MoneybirdRecurringTemplate;
+//
+// The day in which the recurring template should be generated first (in future please)
+$recurringTemplate->startDate = "2010-10-01";
+// The id of the contact this recurring template belongs to
+$recurringTemplate->contactId = 1;
+// Frequency type:
+// weekly         = 1
+// monthly        = 2
+// quarterly      = 3
+// half_yearly    = 4
+// yearly         = 5
+// each x days    = blank (no value)
+$recurringTemplate->frequencyType = 1;
+// Frequency, if frequency type is blank, generate every 6 days:
+$recurringTemplate->frequency = 6;
+// Maximum number of occurences (e.g. invoice is generated 2 times)
+$recurringTemplate->occurences = 2;
+//
+$lines = array();
+$invoiceLine = new MoneybirdRecurringTemplateLine($recurringTemplate);
+$invoiceLine->description = 'Invoice line descr';
+$invoiceLine->amount = 2;
+$invoiceLine->price = 8.4;
+$invoiceLine->tax = 0.19;
+$lines[] = $invoiceLine;
+// Repeat for more lines
+$recurringTemplate->details = $lines;
+//
+$recurringTemplate = $mbapi->saveRecurringTemplate($recurringTemplate);
+?>
+
 h2. Error handling
 
 In case of an error, an exception will be thrown. All exceptions thrown by this library extend the MoneybirdException. For a list of exceptions, see Exceptions.php.
