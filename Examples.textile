@@ -213,6 +213,7 @@ catch (MoneybirdItemNotFoundException $e)
 ?>
 
 When the MoneybirdUnprocessableEntityException exception is thrown, an array of errors is available:
+
 bc. <?php
 print_r($mbapi->getErrorMessages());
 ?>
