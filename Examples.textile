@@ -187,3 +187,31 @@ foreach ($invoices as $invoice)
     echo $invoice->invoice_id.PHP_EOL;
 }
 ?>
+
+h2. Error handling
+In case of an error, an exception will be thrown. All exceptions thrown by this library extend the MoneybirdException. For a list of exceptions, see Exceptions.php.
+
+bc. <?php
+try
+{
+    $mbapi = new MoneybirdApi('client', 'user', 'pass');
+}
+catch (MoneybirdAuthorizationRequiredException $e)
+{
+    // Authorization failure!
+}
+//
+try
+{
+    $invoice = $mbapi->getInvoice(1); // Unexisting invoice
+}
+catch (MoneybirdItemNotFoundException $e)
+{
+    // Invoice not found
+}
+?>
+
+When the MoneybirdUnprocessableEntityException exception is thrown, an array of errors is available:
+bc. <?php
+print_r($mbapi->getErrorMessages());
+?>
