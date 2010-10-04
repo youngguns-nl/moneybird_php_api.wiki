@@ -3,8 +3,10 @@ h2. Create a contact
 bc. <?php
 $mbapi = new MoneybirdApi('client', 'user', 'pass');
 $contact = new MoneybirdContact;
-$contact->name = 'Testcontact';
-$contact->contact_name = 'Contactpersoon';
+$contact->company_name = 'Bedrijfsnaam';
+$contact->firstname = 'Voornaam';
+$contact->lastname = 'Achternaam';
+$contact->attention = 'T.a.v.-naam';
 $contact->address1 = 'Adresregel1';
 $contact->address2 = 'Adresregel2';
 $contact->zipcode = '1234AA';
