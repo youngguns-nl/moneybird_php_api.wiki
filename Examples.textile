@@ -1,7 +1,7 @@
 h2. Create a contact
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = new MoneybirdContact;
 $contact->company_name = 'Bedrijfsnaam';
 $contact->firstname = 'Voornaam';
@@ -22,7 +22,7 @@ echo 'Contact ID: '.$contact->id;
 h2. Edit a contact
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
 $contact->name = 'New name;
 $contact = $mbapi->saveContact($contact);
@@ -35,7 +35,7 @@ h2. Delete a contact
 _Note: this is only possible if the contact has no invoices_
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
 $mbapi->deleteContact($contact);
 // Or:
@@ -45,7 +45,7 @@ $contact->delete();
 h2. Create an invoice
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
 //
 $invoice = new MoneybirdInvoice;
@@ -71,7 +71,7 @@ h2. Create an invoice
 _Alternative_
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
 //
 $invoice = new MoneybirdInvoice;
@@ -96,7 +96,7 @@ h2. Edit an invoice
 _Note: only possible if the invoice has not been sent_
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
 //
 $invoiceLines = $invoice->details;
@@ -118,7 +118,7 @@ h2. Delete an invoice
 _Note: only possible if the invoice has not been sent_
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
 $mbapi->deleteInvoice($invoice);
 // Or:
@@ -128,7 +128,7 @@ $invoice->delete();
 h2. Send an invoice
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
 $sendInfo = new MoneybirdInvoiceSendInformation(
     'email',
@@ -144,7 +144,7 @@ $invoice->send($sendInfo);
 h2. Send a reminder
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
 $sendInfo = new MoneybirdInvoiceSendInformation(
     'email',
@@ -160,7 +160,7 @@ $invoice->remind($sendInfo);
 h2. Register a payment
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
 $payment = new MoneybirdInvoicePayment();
 $payment->price = 10.94;
@@ -175,7 +175,7 @@ $invoice->registerPayment($payment);
 h2. Getting invoices using an advanced filter
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 //
 $filter = new MoneybirdAdvancedInvoiceFilter(
     new DateTime('2009-06-23'),
@@ -193,7 +193,7 @@ foreach ($invoices as $invoice)
 h2. Create a recurring template
 
 bc. <?php
-$mbapi = new MoneybirdApi('client', 'user', 'pass');
+$mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $recurringTemplate = new MoneybirdRecurringTemplate;
 //
 // The day in which the recurring template should be generated first (in future please)
@@ -233,7 +233,7 @@ In case of an error, an exception will be thrown. All exceptions thrown by this 
 bc. <?php
 try
 {
-    $mbapi = new MoneybirdApi('client', 'user', 'pass');
+    $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
     $invoice = $mbapi->getInvoice(1); // Unexisting invoice
 }
 catch (MoneybirdAuthorizationRequiredException $e)
