@@ -197,9 +197,9 @@ $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $recurringTemplate = new MoneybirdRecurringTemplate;
 //
 // The day in which the recurring template should be generated first (in future please)
-$recurringTemplate->startDate = "2010-10-01";
+$recurringTemplate->start_date = "2010-10-01";
 // The id of the contact this recurring template belongs to
-$recurringTemplate->contactId = 1;
+$recurringTemplate->contact_id = 1;
 // Frequency type:
 // weekly         = 1
 // monthly        = 2
@@ -207,7 +207,7 @@ $recurringTemplate->contactId = 1;
 // half_yearly    = 4
 // yearly         = 5
 // each x days    = blank (no value)
-$recurringTemplate->frequencyType = 1;
+$recurringTemplate->frequency_type = 1;
 // Frequency, if frequency type is blank, generate every 6 days:
 $recurringTemplate->frequency = 6;
 // Maximum number of occurences (e.g. invoice is generated 2 times)
