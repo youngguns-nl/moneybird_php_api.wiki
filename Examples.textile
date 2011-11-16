@@ -61,6 +61,7 @@ $lines[] = $invoiceLine;
 // Repeat for more lines
 //
 $invoice->details = $lines;
+$invoice->po_number = 'Reference';
 //
 $invoice = $mbapi->saveInvoice($invoice);
 echo 'Invoice ID: '.$invoice->id;
