@@ -179,8 +179,8 @@ bc. <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 //
 $filter = new MoneybirdAdvancedInvoiceFilter(
-    new DateTime('2009-06-23'),
-    new DateTime('2009-06-23'),
+    new DateTime('2011-06-23'),
+    new DateTime('2011-06-23'),
     'open'
 );
 //
@@ -202,13 +202,13 @@ $recurringTemplate->start_date = "2010-10-01";
 // The id of the contact this recurring template belongs to
 $recurringTemplate->contact_id = 1;
 // Frequency type:
-// weekly         = 1
-// monthly        = 2
-// quarterly      = 3
-// half_yearly    = 4
-// yearly         = 5
+// weekly         = MoneybirdRecurringTemplate::FREQUENCY_WEEKLY
+// monthly        = MoneybirdRecurringTemplate::FREQUENCY_MONTH
+// quarterly      = MoneybirdRecurringTemplate::FREQUENCY_QUARTER
+// half_yearly    = MoneybirdRecurringTemplate::FREQUENCY_6MONTHS
+// yearly         = MoneybirdRecurringTemplate::FREQUENCY_YEAR
 // each x days    = blank (no value)
-$recurringTemplate->frequency_type = 1;
+$recurringTemplate->frequency_type = MoneybirdRecurringTemplate::FREQUENCY_WEEKLY;
 // Frequency, if frequency type is blank, generate every 6 days:
 $recurringTemplate->frequency = 6;
 // Maximum number of occurences (e.g. invoice is generated 2 times)
