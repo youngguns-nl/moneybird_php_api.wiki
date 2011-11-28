@@ -1,4 +1,4 @@
-# Create a contact
+*Create a contact*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -20,23 +20,23 @@ echo 'Contact ID: '.$contact->id;
 ?>
 ----
 
-# Edit a contact
 
+*Edit a contact*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
-$contact->name = 'New name;
+$contact->name = 'New name';
 $contact = $mbapi->saveContact($contact);
 // Or:
 $contact->save();
 ?>
 ----
 
-# Delete a contact
+
+*Delete a contact*
 
 Note: this is only possible if the contact has no invoices
-
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -47,8 +47,8 @@ $contact->delete();
 ?>
 ----
 
-# Create an invoice
 
+*Create an invoice*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -74,8 +74,8 @@ echo 'Invoice ID: '.$invoice->id;
 ?>
 ----
 
-# Create an invoice (alternative)
 
+*Create an invoice (alternative)*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -99,10 +99,10 @@ echo 'Invoice ID: '.$invoice->id;
 ?>
 ----
 
-# Edit an invoice
+
+*Edit an invoice*
 
 Note: only possible if the invoice has not been sent
-
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -123,10 +123,10 @@ $invoice->save();
 ?>
 ----
 
-# Delete an invoice
+
+*Delete an invoice*
 
 Note: only possible if the invoice has not been sent
-
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -135,8 +135,11 @@ $mbapi->deleteInvoice($invoice);
 // Or:
 $invoice->delete();
 ?>
-Send an invoice
+----
 
+
+*Send an invoice*
+----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $invoice = $mbapi->getInvoice(7577);
@@ -152,8 +155,8 @@ $invoice->send($sendInfo);
 ?>
 ----
 
-# Send a reminder
 
+*Send a reminder*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -170,8 +173,8 @@ $invoice->remind($sendInfo);
 ?>
 ----
 
-# Register a payment
 
+*Register a payment*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -187,8 +190,8 @@ $invoice->registerPayment($payment);
 ?>
 ----
 
-# Getting invoices using an advanced filter
 
+*Getting invoices using an advanced filter*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -207,8 +210,9 @@ foreach ($invoices as $invoice)
 ?>
 ----
 
-# Create a recurring template
 
+
+*Create a recurring template*
 ----
 <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
@@ -245,10 +249,11 @@ $recurringTemplate = $mbapi->saveRecurringTemplate($recurringTemplate);
 ?>
 ----
 
-# Error handling
+
+
+*Error handling*
 
 In case of an error, an exception will be thrown. All exceptions thrown by this library extend the MoneybirdException. For a list of exceptions, see Exceptions.php.
-
 ----
 <?php
 try
@@ -268,7 +273,6 @@ catch (MoneybirdItemNotFoundException $e)
 ----
 
 When the MoneybirdUnprocessableEntityException exception is thrown, an array of errors is available:
-
 ----
 <?php
 print_r($mbapi->getErrorMessages());
