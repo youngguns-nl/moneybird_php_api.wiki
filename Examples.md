@@ -24,7 +24,7 @@ h2. Edit a contact
 bc. <?php
 $mbapi = new MoneybirdApi('subdomain', 'email', 'pass');
 $contact = $mbapi->getContact(4741);
-$contact->name = 'New name;
+$contact->name = 'New name';
 $contact = $mbapi->saveContact($contact);
 // Or:
 $contact->save();
