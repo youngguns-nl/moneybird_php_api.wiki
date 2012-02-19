@@ -149,7 +149,7 @@ $sendInfo = new MoneybirdInvoiceSendInformation(
     'Message in e-mail'   // Optional
 );
 //
-$mbapi->sendInvoice($sendInfo);
+$mbapi->sendInvoice($invoice, $sendInfo);
 // Or:
 $invoice->send($sendInfo);
 ?>
@@ -167,7 +167,7 @@ $sendInfo = new MoneybirdInvoiceSendInformation(
     'Message in e-mail'   // Optional
 );
 //
-$mbapi->sendInvoiceReminder($sendInfo);
+$mbapi->sendInvoiceReminder($invoice, $sendInfo);
 // Or:
 $invoice->remind($sendInfo);
 ?>
