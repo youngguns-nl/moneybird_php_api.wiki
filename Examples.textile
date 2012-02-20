@@ -184,7 +184,7 @@ $payment->price = 10.94;
 $payment->payment_method = 'bank_transfer';
 $payment->payment_date = new DateTime();
 //
-$mbapi->registerInvoicePayment($payment);
+$mbapi->registerInvoicePayment($invoice, $payment);
 // Or:
 $invoice->registerPayment($payment);
 ?>
