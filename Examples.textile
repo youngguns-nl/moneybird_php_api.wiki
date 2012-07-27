@@ -1,4 +1,4 @@
-Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp), email (sjors@youngguns.nl) or create a new issue.
+Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter ("@sjorsvdp":http://twitter.com/sjorsvdp), email ("sjors@youngguns.nl":mailto:sjors@youngguns.nl) or create a new issue.
 
 *Setting up*
 First, we need a connection with your Moneybird accout. You're advised to create a new user for the API connection. Moneybird also supports oAuth (see below).
