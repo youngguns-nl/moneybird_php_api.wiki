@@ -86,9 +86,9 @@ $contact = new Moneybird\Contact(array(
 	'email' => 'email@fake.fake', 
 	'phone' => '073-1234567', 
 	'sendMethod' => 'email', 
-	'taxNumber' => '12345678B01', 
+	'taxNumber' => 'NL12345678B01', 
 ));
-$contact->save(contactService);
+$contact->save($contactService);
 // $contact is updated, so this will work
 echo $contact->id; // Shows the contact id
 ?></code></pre>
@@ -131,6 +131,7 @@ foreach ($contacts as $contact) {
 ?></code></pre>
 
 *Create and send your first invoice*
+To create an invoice, create the invoice details (lines) first. You can pass the $contact to the constructor of Invoice, or you can specify contactId in the data array.
 <pre><code><?php
 $details = new Moneybird\Invoice_Detail_Array();
 $details->append(new Moneybird\Invoice_Detail(array(
@@ -143,23 +144,47 @@ $details->append(new Moneybird\Invoice_Detail(array(
 	'amount' => 1, 
 	'description' => 'My second invoice line',
 	'price' => 12,
-	'tax' => 0.19,
+	'tax' => 0.21,
 )));
-
 $invoice = new Moneybird\Invoice(array(
 	'poNumber' => 'PO Number',
 	'details' => $details,
+	//'contactId' => 12345,
 	'lastname' => 'Custom lastname', 
 ), $contact);
-
 $invoice->save($invoiceService);
 ?></code></pre>
+Once saved, it can be send.
+<pre><code><?php
+$invoice->send($invoiceService, 'email', 'fake@fake.fake');
+?></code></pre>
+The invoice needs to be sent before you can get the PDF or register payments.
 
 *Register payments*
+<pre><code><?php
+$payment = new Moneybird\Invoice_Payment(array(
+	'paymentDate' => new DateTime(),
+	'paymentMethod' => 'bank_transfer',
+	'price' => 123.14,
+	'sendEmail' => false,
+));
+$invoice->registerPayment(
+	$invoiceService,
+	$payment
+);
+?></code></pre>
 
 *Get PDF documents*
+If you want to store the invoice PDF you can download it with getPdf()
+<pre><code><?php
+file_put_contents('invoice.pdf', $invoice->getPdf());
+?></code></pre>
 
 *Receiving push messages*
+If you ask nicely Moneybird can notify you when invoices change state. This is done by a post request to your website or application. To get the invoice from the request, use:
+<pre><code><?php
+$invoice = $invoiceService->getByPushMessage();
+?></code></pre>
 
 *oAuth*
 To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
