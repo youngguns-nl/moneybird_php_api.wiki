@@ -1,4 +1,4 @@
-Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp) or create a new issue.
+Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp), email (sjors@youngguns.nl) or create a new issue.
 
 *Setting up*
 First, we need a connection with your Moneybird accout. You're advised to create a new user for the API connection. Moneybird also supports oAuth (see below).
@@ -52,13 +52,13 @@ foreach ($contacts as $contact) {
 Some services allow a filter for getAll(). 
 <pre><code><?php
 // Get all invoices
-$invoices = $invoicService->getAll();
+$invoices = $invoiceService->getAll();
 // Get all invoices draft invoices
 // A list of available filters is defined in ApiConnector::$filters 
-$invoices = $invoicService->getAll('draft);
+$invoices = $invoiceService->getAll('draft);
 // Get all invoices that match your saved advanced filter with id 12345
 // Warning: if the filter is not found, all invoices will be returned!
-$invoices = $invoicService->getAll(12345);
+$invoices = $invoiceService->getAll(12345);
 // Get all late invoices of a contact
 $invoices = $contact->getInvoices($invoiceService, 'late');
 ?></code></pre>
@@ -153,12 +153,10 @@ $invoice = new Moneybird\Invoice(array(
 	'lastname' => 'Custom lastname', 
 ), $contact);
 $invoice->save($invoiceService);
-?></code></pre>
-Once saved, it can be send.
+?></code></pre>Once saved, it can be send.
 <pre><code><?php
 $invoice->send($invoiceService, 'email', 'fake@fake.fake');
-?></code></pre>
-The invoice needs to be sent before you can get the PDF or register payments.
+?></code></pre>The invoice needs to be sent before you can get the PDF or register payments.
 
 *Register payments*
 <pre><code><?php
