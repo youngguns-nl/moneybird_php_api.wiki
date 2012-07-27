@@ -114,19 +114,52 @@ Contacts and invoices have a revision number. If you store this revision number 
 <pre><code><?php
 // Get the revision numbers of all contacts
 $syncList = $contactService->getSyncList();
+$updateIds = array();
 foreach ($syncList as $sync) {
 	// Compare $sync with your local storage
 	// $sync->id contains the id of the contact or invoice
 	// $sync->revision contains the revision of the contact at Moneybird
-	// If $sync->revision is greater than the local revision, you need to update the contact (localy)
+	if ($sync->revision > $localRevision) {
+		$updateIds[] = $sync->id;
+	}
 }
-// Get the contacts that need updating (max 100)
-$updateContacts = array(12345, 12356);
-$contacts = $contactService->getByIds($updateContacts);
+// Get the contacts that need updating (max 100; break up requests if you need more)
+$contacts = $contactService->getByIds($updateIds);
 foreach ($contacts as $contact) {
 	// Update your local contact
 }
 ?></code></pre>
+
+*Create and send your first invoice*
+<pre><code><?php
+$details = new Moneybird\Invoice_Detail_Array();
+$details->append(new Moneybird\Invoice_Detail(array(
+	'amount' => 5, 
+	'description' => 'My invoice line',
+	'price' => 20,
+	'tax' => 0.21,
+)));
+$details->append(new Moneybird\Invoice_Detail(array(
+	'amount' => 1, 
+	'description' => 'My second invoice line',
+	'price' => 12,
+	'tax' => 0.19,
+)));
+
+$invoice = new Moneybird\Invoice(array(
+	'poNumber' => 'PO Number',
+	'details' => $details,
+	'lastname' => 'Custom lastname', 
+), $contact);
+
+$invoice->save($invoiceService);
+?></code></pre>
+
+*Register payments*
+
+*Get PDF documents*
+
+*Receiving push messages*
 
 *oAuth*
 To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
