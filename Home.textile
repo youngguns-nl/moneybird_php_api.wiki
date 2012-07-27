@@ -1,3 +1,9 @@
-Welcome to the moneybird_php_api wiki!
+Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp) or create a new issue.
 
 For code examples: [[Examples]]
+
+*Requirements*
+* PHP 5.3 with cUrl
+
+
+Code examples for the old library can be found here: [[Examples (old version)]]
