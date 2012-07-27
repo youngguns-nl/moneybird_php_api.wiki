@@ -72,7 +72,7 @@ $contact = $contactService->getById(12345);
 *The basics - save()*
 To create a new contact pass an array to the constructor. The keys should match the property name you want to set. You don't need to set all the fields, just the mandatory ones and the ones you want to set. Which fields are mandatory can be found on the "Moneybird website":http://www.moneybird.nl/help/api and is stored in Contact::$_requiredAttr.
 <pre><code><?php
-$contact = new Contact(array(
+$contact = new Moneybird\Contact(array(
 	'companyName' => 'My Test company', 
 	'attention' => 'Attention', 
 	'contactName' => 'Contact name', 
@@ -107,6 +107,25 @@ To delete a contact, call delete:
 <pre><code><?php
 $contact = $contactService->getById(123456);
 $contact->delete($contactService);
+?></code></pre>
+
+*Syncing*
+Contacts and invoices have a revision number. If you store this revision number and the id of the contact in your local database, you're ready to sync.
+<pre><code><?php
+// Get the revision numbers of all contacts
+$syncList = $contactService->getSyncList();
+foreach ($syncList as $sync) {
+	// Compare $sync with your local storage
+	// $sync->id contains the id of the contact or invoice
+	// $sync->revision contains the revision of the contact at Moneybird
+	// If $sync->revision is greater than the local revision, you need to update the contact (localy)
+}
+// Get the contacts that need updating (max 100)
+$updateContacts = array(12345, 12356);
+$contacts = $contactService->getByIds($updateContacts);
+foreach ($contacts as $contact) {
+	// Update your local contact
+}
 ?></code></pre>
 
 *oAuth*
