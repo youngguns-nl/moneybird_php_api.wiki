@@ -25,6 +25,15 @@ $connector = new Moneybird\ApiConnector(
 ?></code></pre>
 That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
 
+*The basics - errors*
+If something goes wrong, an exception is thrown. When a NotValidException is thrown, detailed messages (if any) can be found by calling $connector->getErrors(). This returns an Error_Array(). The messages are in the exception message too.
+<pre><code><?php
+$errors = $connector->getErrors();
+foreach ($errors as $error) {
+	echo $error->attribute . ': ' . $error->message . '<br />';
+}
+?></code></pre>
+
 *The basics - services*
 To get, save or delete contacts, recurring templates, invoices, etc, you need to get their service first:
 <pre><code><?php
@@ -61,6 +70,10 @@ To get a contact by it's id, use getById():
 $contact = $contactService->getById(12345);
 ?></code></pre>
 Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
+
+*The basics - save()*
+
+*The basics - delete()*
 
 *oAuth*
 To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
