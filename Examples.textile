@@ -22,8 +22,7 @@ $connector = new Moneybird\ApiConnector(
 	$transport, 
 	new Moneybird\XmlMapper() // create a mapper
 );
-?></code></pre>
-That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
+?></code></pre>That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
 
 *The basics - errors*
 If something goes wrong, an exception is thrown. When a NotValidException is thrown, detailed messages (if any) can be found by calling $connector->getErrors(). This returns an Error_Array(). The messages are in the exception message too.
@@ -68,12 +67,47 @@ $invoices = $contact->getInvoices($invoiceService, 'late');
 To get a contact by it's id, use getById():
 <pre><code><?php
 $contact = $contactService->getById(12345);
-?></code></pre>
-Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
+?></code></pre>Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
 
 *The basics - save()*
+To create a new contact pass an array to the constructor. The keys should match the property name you want to set. You don't need to set all the fields, just the mandatory ones and the ones you want to set. Which fields are mandatory can be found on the "Moneybird website":http://www.moneybird.nl/help/api and is stored in Contact::$_requiredAttr.
+<pre><code><?php
+$contact = new Contact(array(
+	'companyName' => 'My Test company', 
+	'attention' => 'Attention', 
+	'contactName' => 'Contact name', 
+	'address1' => 'Address line 1', 
+	'address2' => 'Address line 2', 
+	'zipcode' => '1111 AA',
+	'city' => 'City name', 
+	'country' => 'Country name',
+	'bankAccount' => 'Bank account', 
+	'chamberOfCommerce' => '1234567', 
+	'email' => 'email@fake.fake', 
+	'phone' => '073-1234567', 
+	'sendMethod' => 'email', 
+	'taxNumber' => '12345678B01', 
+));
+$contact->save(contactService);
+// $contact is updated, so this will work
+echo $contact->id; // Shows the contact id
+?></code></pre>
+
+The save method can be used for updating too.
+<pre><code><?php
+$contact = $contactService->getById(123456);
+$contact->setData(array( // Use setData() to change data
+	'firstname' => 'James'
+));
+$contact->save($contactService);
+?></code></pre>
 
 *The basics - delete()*
+To delete a contact, call delete:
+<pre><code><?php
+$contact = $contactService->getById(123456);
+$contact->delete($contactService);
+?></code></pre>
 
 *oAuth*
 To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
