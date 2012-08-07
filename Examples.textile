@@ -138,13 +138,13 @@ $details->append(new Moneybird\Invoice_Detail(array(
 	'amount' => 5, 
 	'description' => 'My invoice line',
 	'price' => 20,
-	'tax' => 0.21,
+	'taxRateId' => 12345,
 )));
 $details->append(new Moneybird\Invoice_Detail(array(
 	'amount' => 1, 
 	'description' => 'My second invoice line',
 	'price' => 12,
-	'tax' => 0.21,
+	'taxRateId' => 12345,
 )));
 $invoice = new Moneybird\Invoice(array(
 	'poNumber' => 'PO Number',
