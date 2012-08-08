@@ -133,18 +133,19 @@ foreach ($contacts as $contact) {
 *Create and send your first invoice*
 To create an invoice, create the invoice details (lines) first. You can pass the $contact to the constructor of Invoice, or you can specify contactId in the data array.
 <pre><code><?php
+define('TAXRATEID_HIGH', 12345);
 $details = new Moneybird\Invoice_Detail_Array();
 $details->append(new Moneybird\Invoice_Detail(array(
 	'amount' => 5, 
 	'description' => 'My invoice line',
 	'price' => 20,
-	'taxRateId' => 12345,
+	'taxRateId' => TAXRATEID_HIGH,
 )));
 $details->append(new Moneybird\Invoice_Detail(array(
 	'amount' => 1, 
 	'description' => 'My second invoice line',
 	'price' => 12,
-	'taxRateId' => 12345,
+	'taxRateId' => TAXRATEID_HIGH,
 )));
 $invoice = new Moneybird\Invoice(array(
 	'poNumber' => 'PO Number',
