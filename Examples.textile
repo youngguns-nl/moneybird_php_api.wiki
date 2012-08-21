@@ -84,6 +84,7 @@ $contact = new Moneybird\Contact(array(
 	'bankAccount' => 'Bank account', 
 	'chamberOfCommerce' => '1234567', 
 	'email' => 'email@fake.fake', 
+	'customerId' => '21001', 
 	'phone' => '073-1234567', 
 	'sendMethod' => 'email', 
 	'taxNumber' => 'NL12345678B01', 
