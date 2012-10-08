@@ -177,7 +177,7 @@ $invoice->registerPayment(
 *Get PDF documents*
 If you want to store the invoice PDF you can download it with getPdf()
 <pre><code><?php
-file_put_contents('invoice.pdf', $invoice->getPdf());
+file_put_contents('invoice.pdf', $invoice->getPdf($invoiceService));
 ?></code></pre>
 
 *Receiving push messages*
