@@ -5,6 +5,7 @@ First, we need a connection with your Moneybird accout. You're advised to create
 
 An autoloader is included if you need it:
 <pre><code><?php
+require('Moneybird/ApiConnector.php');
 spl_autoload_register('Moneybird\ApiConnector::autoload');
 ?>
 </code></pre>
