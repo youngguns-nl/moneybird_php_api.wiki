@@ -175,6 +175,14 @@ $invoice->registerPayment(
 );
 ?></code></pre>
 
+*Save note on invoice*
+<pre><code><?php
+$note = new Invoice_History(array(
+    'description' => 'This is a note',
+));
+$note->save($service, $invoice);
+?></code></pre>
+
 *Get PDF documents*
 If you want to store the invoice PDF you can download it with getPdf()
 <pre><code><?php
