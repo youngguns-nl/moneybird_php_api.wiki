@@ -177,7 +177,7 @@ $invoice->registerPayment(
 
 *Save note on invoice*
 <pre><code><?php
-$note = new Invoice_History(array(
+$note = new Moneybird\Invoice_History(array(
     'description' => 'This is a note',
 ));
 $note->save($service, $invoice);
