@@ -56,7 +56,7 @@ Some services allow a filter for getAll().
 $invoices = $invoiceService->getAll();
 // Get all invoices draft invoices
 // A list of available filters is defined in ApiConnector::$filters 
-$invoices = $invoiceService->getAll('draft);
+$invoices = $invoiceService->getAll('draft');
 // Get all invoices that match your saved advanced filter with id 12345
 // Warning: if the filter is not found, all invoices will be returned!
 $invoices = $invoiceService->getAll(12345);
