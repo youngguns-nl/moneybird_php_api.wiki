@@ -4,14 +4,18 @@ Technical documentation can be found in the code and the generated docs in the d
 First, we need a connection with your Moneybird accout. You're advised to create a new user for the API connection. Moneybird also supports oAuth (see below).
 
 An autoloader is included if you need it:
-<pre><code><?php
+
+```php
+<?php
 require('Moneybird/ApiConnector.php');
 spl_autoload_register('Moneybird\ApiConnector::autoload');
 ?>
-</code></pre>
+```
 
 To connect with Moneybird, we need to create the ApiConnector object:
-<pre><code><?php
+
+```php
+<?php
 // Create a Transport
 $transport = new Moneybird\HttpClient();
 $transport->setAuth(
@@ -23,35 +27,49 @@ $connector = new Moneybird\ApiConnector(
 	$transport, 
 	new Moneybird\XmlMapper() // create a mapper
 );
-?></code></pre>That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
+?>
+```
+
+That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
 
 *The basics - errors*
 If something goes wrong, an exception is thrown. When a NotValidException is thrown, detailed messages (if any) can be found by calling $connector->getErrors(). This returns an Error_Array(). The messages are in the exception message too.
-<pre><code><?php
+
+```php
+<?php
 $errors = $connector->getErrors();
 foreach ($errors as $error) {
 	echo $error->attribute . ': ' . $error->message . '<br />';
 }
-?></code></pre>
+?>
+```
 
 *The basics - services*
 To get, save or delete contacts, recurring templates, invoices, etc, you need to get their service first:
-<pre><code><?php
+
+```php
+<?php
 $contactService = $connector->getService('Contact');
 $invoiceService = $connector->getService('Invoice');
-?></code></pre>
+?>
+```
 
 *The basics - getAll()*
 To get all contacts, simply call getAll() on the service:
-<pre><code><?php
+
+```php
+<?php
 $contacts = $contactService->getAll();
 foreach ($contacts as $contact) {
 	echo $contact->name . '<br />';
 }
-?></code></pre>
+?>
+```
 
 Some services allow a filter for getAll(). 
-<pre><code><?php
+
+```php
+<?php
 // Get all invoices
 $invoices = $invoiceService->getAll();
 // Get all invoices draft invoices
@@ -62,17 +80,25 @@ $invoices = $invoiceService->getAll('draft');
 $invoices = $invoiceService->getAll(12345);
 // Get all late invoices of a contact
 $invoices = $contact->getInvoices($invoiceService, 'late');
-?></code></pre>
+?>
+```
 
 *The basics - getById()*
 To get a contact by it's id, use getById():
-<pre><code><?php
+
+```php
+<?php
 $contact = $contactService->getById(12345);
-?></code></pre>Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
+?>
+```
+
+Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
 
 *The basics - save()*
 To create a new contact pass an array to the constructor. The keys should match the property name you want to set. You don't need to set all the fields, just the mandatory ones and the ones you want to set. Which fields are mandatory can be found on the "Moneybird website":http://www.moneybird.nl/help/api and is stored in Contact::$_requiredAttr.
-<pre><code><?php
+
+```php
+<?php
 $contact = new Moneybird\Contact(array(
 	'companyName' => 'My Test company', 
 	'attention' => 'Attention', 
@@ -93,27 +119,36 @@ $contact = new Moneybird\Contact(array(
 $contact->save($contactService);
 // $contact is updated, so this will work
 echo $contact->id; // Shows the contact id
-?></code></pre>
+?>
+```
 
 The save method can be used for updating too.
-<pre><code><?php
+
+```php
+<?php
 $contact = $contactService->getById(123456);
 $contact->setData(array( // Use setData() to change data
 	'firstname' => 'James'
 ));
 $contact->save($contactService);
-?></code></pre>
+?>
+```
 
 *The basics - delete()*
 To delete a contact, call delete:
-<pre><code><?php
+
+```php
+<?php
 $contact = $contactService->getById(123456);
 $contact->delete($contactService);
-?></code></pre>
+?>
+```
 
 *Syncing*
 Contacts and invoices have a revision number. If you store this revision number and the id of the contact in your local database, you're ready to sync.
-<pre><code><?php
+
+```php
+<?php
 // Get the revision numbers of all contacts
 $syncList = $contactService->getSyncList();
 $updateIds = array();
@@ -130,11 +165,14 @@ $contacts = $contactService->getByIds($updateIds);
 foreach ($contacts as $contact) {
 	// Update your local contact
 }
-?></code></pre>
+?>
+```
 
 *Create and send your first invoice*
 To create an invoice, create the invoice details (lines) first. You can pass the $contact to the constructor of Invoice, or you can specify contactId in the data array.
-<pre><code><?php
+
+```php
+<?php
 define('TAXRATEID_HIGH', 12345); // Change this to your tax rate id (see Moneybird)
 $details = new Moneybird\Invoice_Detail_Array();
 $details->append(new Moneybird\Invoice_Detail(array(
@@ -156,13 +194,23 @@ $invoice = new Moneybird\Invoice(array(
 	'lastname' => 'Custom lastname', 
 ), $contact);
 $invoice->save($invoiceService);
-?></code></pre>Once saved, it can be send.
-<pre><code><?php
+?>
+```
+
+Once saved, it can be send.
+
+```php
+<?php
 $invoice->send($invoiceService, 'email', 'fake@fake.fake');
-?></code></pre>The invoice needs to be sent before you can get the PDF or register payments.
+?>
+```
+
+The invoice needs to be sent before you can get the PDF or register payments.
 
 *Register payments*
-<pre><code><?php
+
+```php
+<?php
 $payment = new Moneybird\Invoice_Payment(array(
 	'paymentDate' => new DateTime(),
 	'paymentMethod' => 'bank_transfer',
@@ -173,33 +221,45 @@ $invoice->registerPayment(
 	$invoiceService,
 	$payment
 );
-?></code></pre>
+?>
+```
 
 *Save note on invoice*
-<pre><code><?php
+
+```php
+<?php
 $note = new Moneybird\Invoice_History(array(
     'description' => 'This is a note',
 ));
 $note->save($service, $invoiceService);
-?></code></pre>
+?>
+```
 
 *Get PDF documents*
 If you want to store the invoice PDF you can download it with getPdf()
-<pre><code><?php
+
+```php
+<?php
 file_put_contents('invoice.pdf', $invoice->getPdf($invoiceService));
-?></code></pre>
+?>
+```
 
 *Receiving push messages*
 If you ask nicely Moneybird can notify you when invoices change state. This is done by a post request to your website or application. To get the invoice from the request, use:
-<pre><code><?php
+
+```php
+<?php
 $invoice = $invoiceService->getByPushMessage();
-?></code></pre>
+?>
+```
 
 *oAuth*
 To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
 
 Using oAuth is just a matter of using another Transport.
-<pre><code><?php
+
+```php
+<?php
 $transport = new Moneybird\HttpClient_Oauth();
 $consumer = new Moneybird\Lib\OAuthConsumer(
 	$config['oauth']['consumerKey'], 
@@ -216,10 +276,14 @@ $connector = new Moneybird\ApiConnector(
 	$transport, 
 	new Moneybird\XmlMapper() // create a mapper
 );
-?></code></pre>
+?>
+```
 
 *Requests limit*
 Moneybird limits the number of requests (350/h). You can find out how many requests you have left using Moneybird\ApiConnector::requestsLeft().
-<pre><code><?php
+
+```php
+<?php
 echo 'Requests left: ' . $connector->requestsLeft();
-?></code></pre>
+?>
+```
