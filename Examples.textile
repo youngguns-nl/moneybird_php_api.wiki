@@ -16,14 +16,20 @@ To connect with Moneybird, we need to create the ApiConnector object:
 
 ```php
 <?php
+$config = array(
+    'clientname' => 'yourclientname', // see Moneybird URL: yourclientname.moneybird.nl
+    'emailaddress' => 'youremailaddress', // You set this when creating the account
+    'password' => 'yourpassword', // The password you set in Moneybird when you confirmed the e-mail address
+);
+
 // Create a Transport
 $transport = new Moneybird\HttpClient();
 $transport->setAuth(
-	$config['username'], // put your username here
-	$config['password']  // put your password here
+	$config['emailaddress'],
+	$config['password']
 );
 $connector = new Moneybird\ApiConnector(
-	$config['clientname'], // put your client name here (<...>.moneybird.nl)
+	$config['clientname'],
 	$transport, 
 	new Moneybird\XmlMapper() // create a mapper
 );
