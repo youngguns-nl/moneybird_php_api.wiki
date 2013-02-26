@@ -1,0 +1,11 @@
+# Common errors
+
+## Http status 0 returned
+
+If you get an unknown http status 0 error, there might be something wrong with your SSL config. You can test this by adding the following line before doing a request:
+```php
+<?php
+Moneybird\HttpClient::$verifyHostAndPeer = false;
+?>
+```
+If this solves your problem, please check the SSL config on the server. Do not use this code on production!
