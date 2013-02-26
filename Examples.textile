@@ -260,7 +260,7 @@ $invoice = $invoiceService->getByPushMessage();
 ```
 
 *oAuth*
-To use the library to connect through oAuth you need a token and token secret. See the "oAuth website":http://oauth.net/ for information about oAuth. How oAuth works in Zend Framework (with good explanation) can be found "here":http://framework.zend.com/manual/en/zend.oauth.introduction.html.
+To use the library to connect through oAuth you need a token and token secret. More info about "setting up oAuth":https://github.com/bluetools/moneybird_php_api/wiki/oAuth for Moneybird. 
 
 Using oAuth is just a matter of using another Transport.
 
