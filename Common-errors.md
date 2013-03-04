@@ -9,3 +9,9 @@ Moneybird\HttpClient::$verifyHostAndPeer = false;
 ?>
 ```
 If this solves your problem, please check the SSL config on the server. Do not use this code on production!
+[Download](http://curl.haxx.se/docs/caextract.html) updated certificates and follow the instructions on the website. Use the following code when calling HttpClient:
+```php
+<?php
+$transport = new Moneybird\HttpClient(array(CURLOPT_CAINFO, '/path/to/ca-bundle.pem'));
+?>
+```
