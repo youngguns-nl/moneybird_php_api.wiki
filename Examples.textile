@@ -237,7 +237,17 @@ $invoice->registerPayment(
 $note = new Moneybird\Invoice_History(array(
     'description' => 'This is a note',
 ));
-$note->save($service, $invoiceService);
+$note->save($service, $invoice);
+?>
+```
+
+*Copy an invoice / create a credit note*
+
+```php
+<?php
+$copy = $invoice->copy();
+$credit = $invoice->createCredit();
+// $copy and $credit are not saved until you call $credit->save($invoiceService);
 ?>
 ```
 
