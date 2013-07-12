@@ -1,11 +1,11 @@
 Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp) or create a new issue.
 
-For code examples: [[Examples]]
+For code examples: "Current version":Examples
 Don't get it working? [[Common errors]]
 
 *Requirements*
 * PHP 5.3 with cUrl
 
-*Old version*
-Code examples for the old library can be found here: [[Examples (old version)]]
-Code download: [[https://github.com/bluetools/moneybird_php_api/archive/v0.9.0.zip]]
+*Previous versions*
+_v2.2_ "Examples":Examples2.2
+_v0.9_ "Examples":Examples0.9 "Code":https://github.com/bluetools/moneybird_php_api/archive/v0.9.0.zip
