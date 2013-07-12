@@ -39,7 +39,7 @@ $connector = new Moneybird\ApiConnector(
 That's it! If you don't get an exception thrown at you, you've done the right thing. If you do get an exception, you probably filled in the wrong credentials or client name.
 
 *The basics - errors*
-If something goes wrong, an exception is thrown. When a NotValidException is thrown, detailed messages (if any) can be found by calling $connector->getErrors(). This returns an Error_Array(). The messages are in the exception message too.
+If something goes wrong, an exception is thrown. When a NotValidException is thrown, detailed messages (if any) can be found by calling $connector->getErrors(). This returns an Moneybird\Error\ArrayObject(). The messages are in the exception message too.
 
 ```php
 <?php
@@ -98,7 +98,7 @@ $contact = $contactService->getById(12345);
 ?>
 ```
 
-Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Contact_Service::getByCustomerId(). Use Invoice_Service::getByInvoiceId() to get an invoice by it's number.
+Note that the id of a contact is not it's customerId. To get a customer by it's customerId, use Moneybird\Contact\Service::getByCustomerId(). Use Moneybird\Invoice\Service::getByInvoiceId() to get an invoice by it's number.
 
 *The basics - save()*
 To create a new contact pass an array to the constructor. The keys should match the property name you want to set. You don't need to set all the fields, just the mandatory ones and the ones you want to set. Which fields are mandatory can be found on the "Moneybird website":http://www.moneybird.nl/help/api and is stored in Contact::$_requiredAttr.
@@ -180,14 +180,14 @@ To create an invoice, create the invoice details (lines) first. You can pass the
 ```php
 <?php
 define('TAXRATEID_HIGH', 12345); // Change this to your tax rate id (see Moneybird)
-$details = new Moneybird\Invoice_Detail_Array();
-$details->append(new Moneybird\Invoice_Detail(array(
+$details = new Moneybird\Invoice\Detail\Array();
+$details->append(new Moneybird\Invoice\Detail(array(
 	'amount' => 5, 
 	'description' => 'My invoice line',
 	'price' => 20,
 	'taxRateId' => TAXRATEID_HIGH,
 )));
-$details->append(new Moneybird\Invoice_Detail(array(
+$details->append(new Moneybird\Invoice\Detail(array(
 	'amount' => 1, 
 	'description' => 'My second invoice line',
 	'price' => 12,
@@ -217,7 +217,7 @@ The invoice needs to be sent before you can get the PDF or register payments.
 
 ```php
 <?php
-$payment = new Moneybird\Invoice_Payment(array(
+$payment = new Moneybird\Invoice\Payment(array(
 	'paymentDate' => new DateTime(),
 	'paymentMethod' => 'bank_transfer',
 	'price' => 123.14,
@@ -234,7 +234,7 @@ $invoice->registerPayment(
 
 ```php
 <?php
-$note = new Moneybird\Invoice_History(array(
+$note = new Moneybird\Invoice\History(array(
     'description' => 'This is a note',
 ));
 $note->save($service, $invoice);
@@ -276,7 +276,7 @@ Using oAuth is just a matter of using another Transport.
 
 ```php
 <?php
-$transport = new Moneybird\HttpClient_Oauth();
+$transport = new Moneybird\HttpClient\Oauth();
 $consumer = new Moneybird\Lib\OAuthConsumer(
 	$config['oauth']['consumerKey'], 
 	$config['oauth']['consumerSecret'], 
