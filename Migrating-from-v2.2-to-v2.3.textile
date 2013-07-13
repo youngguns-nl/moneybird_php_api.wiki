@@ -1,0 +1,20 @@
+In v2.3.0 the namespacing is changed. Therefor the class Moneybird\Invoice_Service is now called Moneybird\Invoice\Service. This has been changed:
+* _ has been replaced by \
+* *_Array is now *\ArrayObject
+* *_Abstract is now Abstract*
+
+You might need to change following class names in your code:
+* Moneybird\Invoice_Detail => Moneybird\Invoice\Detail
+* Moneybird\RecurringTemplate_Detail => Moneybird\RecurringTemplate\Detail
+* Moneybird\Estimate_Detail => Moneybird\Estimate\Detail
+* Moneybird\IncommingInvoice_Detail => Moneybird\IncommingInvoice\Detail
+* Moneybird\Invoice_Detail_Array => Moneybird\Invoice\Detail\ArrayObject
+* Moneybird\RecurringTemplate_Detail_Array => Moneybird\RecurringTemplate\Detail\ArrayObject
+* Moneybird\Estimate_Detail_Array => Moneybird\Estimate\Detail\ArrayObject
+* Moneybird\IncommingInvoice_Detail_Array => Moneybird\IncommingInvoice\Detail\ArrayObject
+* Moneybird\Invoice_Payment => Moneybird\Invoice\Payment
+* Moneybird\IncommingInvoice_Payment => Moneybird\IncommingInvoice\Payment
+* Moneybird\Invoice_History => Moneybird\Invoice\History
+* Moneybird\Estimate_History => Moneybird\Estimate\History
+* Moneybird\IncommingInvoice_History => Moneybird\IncommingInvoice\History
+* Moneybird\HttpClient_Oauth => Moneybird\HttpClient\Oauth
