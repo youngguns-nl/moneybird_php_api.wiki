@@ -1,6 +1,7 @@
 Technical documentation can be found in the code and the generated docs in the docs folder. If you have any questions or find a bug, please contact me on twitter (@sjorsvdp) or create a new issue.
 
 For code examples: "Current version":wiki/Examples
+[[Migrating from v2.2 to v2.3]]
 Don't get it working? [[Common errors]]
 
 *Requirements*
