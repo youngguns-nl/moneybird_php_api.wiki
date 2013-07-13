@@ -1,7 +1,7 @@
 In v2.3.0 the namespacing is changed. Therefor the class Moneybird\Invoice_Service is now called Moneybird\Invoice\Service. This has been changed:
 * _ has been replaced by \
-* *_Array is now *\ArrayObject
-* *_Abstract is now Abstract*
+* ClassName_Array is now ClassName\ArrayObject
+* ClassName_Abstract is now AbstractClassName
 
 You might need to change following class names in your code:
 * Moneybird\Invoice_Detail => Moneybird\Invoice\Detail
