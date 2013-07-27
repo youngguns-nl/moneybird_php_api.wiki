@@ -251,6 +251,16 @@ $credit = $invoice->createCredit();
 ?>
 ```
 
+*Settle payments between two invoices of the same type*
+Both invoices need to be payable.
+
+```php
+<?php
+$credit->markAsSent($invoiceService);
+$invoice->settle($invoiceService, $credit);
+?>
+```
+
 *Get PDF documents*
 If you want to store the invoice PDF you can download it with getPdf()
 
