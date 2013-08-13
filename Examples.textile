@@ -180,7 +180,7 @@ To create an invoice, create the invoice details (lines) first. You can pass the
 ```php
 <?php
 define('TAXRATEID_HIGH', 12345); // Change this to your tax rate id (see Moneybird)
-$details = new Moneybird\Invoice\Detail\Array();
+$details = new Moneybird\Invoice\Detail\ArrayObject();
 $details->append(new Moneybird\Invoice\Detail(array(
 	'amount' => 5, 
 	'description' => 'My invoice line',
