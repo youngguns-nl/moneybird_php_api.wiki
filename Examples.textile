@@ -140,6 +140,17 @@ $contact->save($contactService);
 ?>
 ```
 
+*Save note on contact*
+
+```php
+<?php
+$note = new Moneybird\Contact\Note(array(
+    'note' => 'This is a note',
+));
+$note->save($service, $contact);
+?>
+```
+
 *The basics - delete()*
 To delete a contact, call delete:
 
