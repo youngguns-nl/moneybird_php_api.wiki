@@ -156,7 +156,9 @@ To delete a contact, call delete:
 
 ```php
 <?php
-$contact = $contactService->getById(123456);
+$contact = new Moneybird\Contact(array(
+    'id' => 123456,
+));
 $contact->delete($contactService);
 ?>
 ```
