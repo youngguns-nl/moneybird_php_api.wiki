@@ -206,6 +206,10 @@ $details->append(new Moneybird\Invoice\Detail(array(
 	'price' => 12,
 	'taxRateId' => TAXRATEID_HIGH,
 )));
+$details->append(new Moneybird\Invoice\Detail(array(
+	'amount' => 5, 
+	'product' => $productService->getById(1234), // puts price, description, etc from product in invoice detail
+)));
 $invoice = new Moneybird\Invoice(array(
 	'poNumber' => 'PO Number',
 	'details' => $details,
