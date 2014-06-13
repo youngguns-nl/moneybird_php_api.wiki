@@ -220,7 +220,7 @@ $invoice->save($invoiceService);
 ?>
 ```
 
-Once saved, it can be send.
+Once saved, it can be send. If the invoice was not saved yet, calling Invoice::send() will save it. This feature might be removed in a future release.
 
 ```php
 <?php
