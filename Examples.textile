@@ -215,6 +215,7 @@ $invoice = new Moneybird\Invoice(array(
 	'details' => $details,
 	//'contactId' => 12345,
 	'lastname' => 'Custom lastname', 
+	'pricesAreInclTax' => true,
 ), $contact);
 $invoice->save($invoiceService);
 ?>
